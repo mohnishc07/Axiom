@@ -1,0 +1,429 @@
+/* ===== Wallet Toggle: Fixed Bottom-Right ===== */
+.wallet-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* ===== Collapsed Pill ===== */
+.wt-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A1A2E;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wt-pill:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.wt-pill:active {
+  transform: scale(0.97);
+}
+
+.wt-pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wt-pill-dot.gc {
+  background: #86A789;
+  box-shadow: 0 0 8px rgba(134, 167, 137, 0.5);
+}
+
+.wt-pill-dot.mm {
+  background: #F6851B;
+  box-shadow: 0 0 8px rgba(246, 133, 27, 0.5);
+}
+
+.wt-pill-label {
+  white-space: nowrap;
+}
+
+.wt-pill-addr {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #6B7280;
+  margin-left: 4px;
+}
+
+/* ===== Popover ===== */
+.wt-popover {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 16px;
+  width: 280px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+  animation: wtSlideUp 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes wtSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wt-header {
+  margin-bottom: 12px;
+}
+
+.wt-title {
+  font-family: 'Lexend', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1A1A2E;
+}
+
+/* ===== Mode Toggle Switch ===== */
+.wt-switch-row {
+  display: flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+
+.wt-mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wt-mode-btn:hover {
+  color: #1A1A2E;
+}
+
+.wt-mode-btn.active {
+  background: white;
+  color: #1A1A2E;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Error ===== */
+.wt-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ===== Ganache Accounts Section ===== */
+.wt-accounts-section {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.wt-accounts-section::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wt-accounts-section::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+.wt-loading, .wt-empty {
+  text-align: center;
+  padding: 16px;
+  color: #6B7280;
+  font-size: 13px;
+}
+
+.wt-accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wt-account-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  color: #1A1A2E;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: left;
+}
+
+.wt-account-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.wt-account-item.selected {
+  background: rgba(134, 167, 137, 0.12);
+  border-color: rgba(134, 167, 137, 0.3);
+}
+
+.wt-account-item:active {
+  transform: scale(0.98);
+}
+
+.wt-role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wt-role-dot.uni {
+  background: #8B5CF6;
+}
+
+.wt-role-dot.stu {
+  background: #38BDF8;
+}
+
+.wt-acc-label {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wt-acc-addr {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #6B7280;
+  margin-left: auto;
+}
+
+/* ===== MetaMask Section ===== */
+.wt-metamask-section {
+  padding: 8px 0;
+}
+
+.wt-mm-connected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+}
+
+.wt-mm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.wt-mm-dot.connected {
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.wt-mm-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #22C55E;
+}
+
+.wt-mm-addr {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #6B7280;
+  margin-left: auto;
+}
+
+.wt-mm-connect-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: #F6851B;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4px 16px rgba(246, 133, 27, 0.3);
+}
+
+.wt-mm-connect-btn:hover:not(:disabled) {
+  background: #E2761B;
+  box-shadow: 0 6px 24px rgba(246, 133, 27, 0.4);
+  transform: translateY(-1px);
+}
+
+.wt-mm-connect-btn:active {
+  transform: scale(0.97);
+}
+
+.wt-mm-connect-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===== Confirm Modal Overlay ===== */
+.wt-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  animation: wtFadeIn 0.2s ease;
+}
+
+@keyframes wtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wt-confirm-modal {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  animation: wtModalSlideUp 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: center;
+}
+
+@keyframes wtModalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wt-confirm-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  color: #1A1A2E;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.wt-confirm-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.wt-confirm-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: #1A1A2E;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wt-confirm-btn:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+.wt-confirm-btn:active {
+  transform: scale(0.97);
+}
+
+.wt-cancel-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.04);
+  color: #6B7280;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wt-cancel-btn:hover {
+  background: rgba(0, 0, 0, 0.07);
+  transform: translateY(-1px);
+}
+
+.wt-cancel-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .wallet-toggle {
+    bottom: 16px;
+    right: 16px;
+  }
+  .wt-popover {
+    width: 260px;
+    padding: 14px;
+  }
+  .wt-pill {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  .wt-accounts-section {
+    max-height: 200px;
+  }
+}
