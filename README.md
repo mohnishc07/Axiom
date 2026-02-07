@@ -8,6 +8,8 @@ A decentralized app for issuing and verifying academic certificates on Ethereum.
 - **Frontend:** React (Create React App), Web3.js
 - **Local chain:** Ganache (port 7545) [ yet to connect to the mainnet ]
 
+*Note*: *Ganache is for local testing only. Connect your wallet to any ethereum testnet and deploy the contract the same network for more closer to mainnet experience*
+
 ## Features
 
 - **Verify:** Check a certificate by ID, IPFS CID, and PDF upload (no login required).
@@ -32,4 +34,5 @@ ash
 
    setup ganache and metamask, create a new network on metamask and enter the network details from ganache.
    To import accounts from ganache to metamask, use import accounts option and enter the private keys
-   
+
+**Note: if using ganache, the first two addresses will be university id by default**
